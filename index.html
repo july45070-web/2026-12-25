@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Merry Christmas · 星钻圣诞树</title>
+  <link rel="stylesheet" href="./style.css" />
+  
+  <style>
+    .name-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 35%, rgba(12, 32, 64, 0.96), rgba(2, 6, 16, 0.99));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    .name-gate.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .gate-card {
+      width: min(88vw, 360px);
+      padding: 32px 26px;
+      border-radius: 20px;
+      border: 1px solid rgba(175, 226, 255, 0.28);
+      background: rgba(8, 22, 44, 0.65);
+      box-shadow: 0 0 50px rgba(95, 190, 255, 0.22);
+      text-align: center;
+      color: #eef8ff;
+    }
+    .gate-title {
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      text-shadow: 0 0 16px rgba(135, 215, 255, 0.65);
+    }
+    .gate-sub {
+      font-size: 13px;
+      color: rgba(205, 232, 255, 0.75);
+      margin-bottom: 22px;
+    }
+    .gate-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(165, 222, 255, 0.35);
+      background: rgba(3, 12, 28, 0.78);
+      color: #f4fbff;
+      font-size: 15px;
+      text-align: center;
+      outline: none;
+    }
+    .gate-input:focus {
+      border-color: #9ce2ff;
+      box-shadow: 0 0 14px rgba(125, 210, 255, 0.35);
+    }
+    .gate-error {
+      min-height: 20px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #ff9eb5;
+    }
+    .gate-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #6ec8ff, #bde9ff);
+      color: #051833;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(120, 208, 255, 0.45);
+    }
+    .gate-btn:hover {
+      filter: brightness(1.08);
+    }
+    .is-removed { display: none !important; }
+  .side-wish {
+      position: fixed;
+      right: 6%;
+      top: 50%;
+      transform: translateY(-50%);
+      max-width: min(300px, 28vw);
+      text-align: right;
+      font-size: clamp(14px, 1.35vw, 18px);
+      line-height: 2;
+      letter-spacing: 0.06em;
+      color: rgba(235, 248, 255, 0.94);
+      text-shadow:
+        0 0 12px rgba(135, 215, 255, 0.72),
+        0 0 28px rgba(70, 165, 255, 0.35);
+      white-space: pre-line;
+      pointer-events: none;
+      z-index: 6;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .side-wish.show {
+      opacity: 1;
+    }
+    @media (max-width: 720px) {
+      .side-wish {
+        right: 5%;
+        top: 66%;
+        max-width: 58vw;
+        font-size: 13px;
+        line-height: 1.7;
+      }
+    }
+    @media (max-width: 720px) {
+      /* 顶部标题缩小一点，完整露出 Merry Christmas */
+      .arc-title-svg {
+        width: 88vw !important;
+        max-width: 88vw !important;
+        margin-top: 6px !important;
+      }
+
+      /* 右上角菜单按钮挪到右下角，不再挡住标题 */
+      .dock-tab {
+        top: auto !important;
+        bottom: 18px !important;
+        right: 14px !important;
+        padding: 6px 11px !important;
+        font-size: 12px !important;
+      }
+
+      /* 祝福语改成底部居中半透明毛玻璃卡片，和圣诞树彻底分开 */
+      .side-wish {
+        left: 50%;
+        right: auto;
+        top: auto;
+        bottom: 72px;
+        transform: translateX(-50%);
+        width: 88vw;
+        max-width: 88vw;
+        max-height: 28vh;
+        overflow-y: auto;
+        text-align: center;
+        font-size: 13px;
+        line-height: 1.75;
+        padding: 12px 16px;
+        border-radius: 14px;
+        background: rgba(3, 10, 24, 0.72);
+        border: 1px solid rgba(170, 225, 255, 0.24);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 0 24px rgba(85, 180, 255, 0.16);
+      }
+
+      /* 隐藏底部多余的 ▲ 小圆钮，让画面更干净 */
+      .bottom-bar {
+        display: none !important;
+      }
+    }
+    /* 动态极光背景层 */
+    .aurora-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+      mix-blend-mode: screen;
+      opacity: 0.72;
+    }
+    .aurora-band {
+      position: absolute;
+      inset: -30%;
+      filter: blur(55px);
+      transform-origin: 50% 40%;
+    }
+    .aurora-band.a1 {
+      background: radial-gradient(60% 28% at 28% 26%, rgba(30, 245, 190, 0.52), transparent 72%),
+                  radial-gradient(50% 24% at 72% 20%, rgba(56, 198, 255, 0.48), transparent 72%);
+      animation: auroraDrift1 16s ease-in-out infinite alternate;
+    }
+    .aurora-band.a2 {
+      background: radial-gradient(55% 22% at 52% 18%, rgba(125, 108, 255, 0.4), transparent 70%),
+                  radial-gradient(45% 20% at 18% 36%, rgba(0, 225, 255, 0.36), transparent 70%);
+      animation: auroraDrift2 22s ease-in-out infinite alternate;
+    }
+    @keyframes auroraDrift1 {
+      0%   { transform: translate(-6%, -2%) rotate(-6deg) scale(1.02); }
+      50%  { transform: translate(5%, 3%) rotate(4deg) scale(1.1); }
+      100% { transform: translate(-2%, 6%) rotate(-3deg) scale(1.05); }
+    }
+    @keyframes auroraDrift2 {
+      0%   { transform: translate(6%, 2%) rotate(7deg) scale(1.08); }
+      50%  { transform: translate(-5%, -3%) rotate(-5deg) scale(1.0); }
+      100% { transform: translate(3%, 5%) rotate(3deg) scale(1.12); }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/",
+        "@mediapipe/tasks-vision": "./vendor/mediapipe/vision_bundle.mjs"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container" aria-label="3D 星钻圣诞树画布"></div>
+  <!-- 动态极光层 -->
+  <div class="aurora-layer" aria-hidden="true">
+    <div class="aurora-band a1"></div>
+    <div class="aurora-band a2"></div>
+  </div>
+
+  <!-- 顶部居中 B款大师长尾飘逸体 · 轻弧环星 -->
+  <header class="top-header" id="topHeader">
+    <svg class="arc-title-svg" viewBox="0 0 640 112" aria-label="Merry Christmas">
+      <defs>
+        <path id="merryArcPath" d="M 42,102 Q 320,16 598,102" fill="none" />
+        <linearGradient id="merryArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="50%" id="arcStopMid" stop-color="#b7e4ff" />
+          <stop offset="100%" stop-color="#ffffff" />
+        </linearGradient>
+      </defs>
+      <text class="arc-title-text" fill="url(#merryArcGrad)" text-anchor="middle">
+        <textPath href="#merryArcPath" startOffset="50%"> ⋆·˚༘☆𝓜𝓮𝓻𝓻𝔂 𝓒𝓱𝓻𝓲𝓼𝓽𝓶𝓪𝓼*.❅·</textPath>
+      </text>
+    </svg>
+    <p class="sub-title" id="statusHint">FOR Dear 熊 · 右滑五彩烟花</p>
+  </header>
+
+  <!-- 右侧可收起极简拉手（默认收起侧边栏，把纯净星空还给画面） -->
+  <button class="dock-tab" id="toggleUiBtn" title="展开或收起控制侧边栏 (H)">✦ 菜单</button>
+
+  <!-- 底部极简悬浮微光圆钮（只保留圣诞树） -->
+  <nav class="bottom-bar" id="bottomBar" aria-label="快捷控制">
+    <button class="orb-btn is-removed" id="replayBtn" title="重播星星螺旋点亮动画 (R)">✦</button>
+    <button class="orb-btn active" data-shape-quick="tree" title="星钻圣诞树">▲</button>
+    <button class="orb-btn is-removed" data-shape-quick="ring" title="璀璨星环">◎</button>
+    <button class="orb-btn is-removed" data-shape-quick="nebula" title="散落星云">✧</button>
+    <button class="orb-btn is-removed" id="quickRainBtn" title="天降钻石银河雨">☄</button>
+    <button class="orb-btn is-removed" id="quickPhotoBtn" title="抽一张回忆照片">◈</button>
+  </nav>
+
+  <!-- 右侧可收起透明侧边抽屉（默认收起） -->
+  <aside class="dock ui-hidden" id="controlDock">
+    <div class="dock-head">
+      <span class="dock-title">星海控制台</span>
+      <button class="dock-close" id="closeDockBtn" title="收起侧边栏">收起 ❯</button>
+    </div>
+
+    <div class="dock-section is-removed">
+      <div class="dock-label">星海主题</div>
+      <div class="pill-grid" id="themeGroup">
+        <button class="pill active" data-theme="silver">星海银钻</button>
+        <button class="pill" data-theme="champagne">香槟金钻</button>
+        <button class="pill" data-theme="rose">玫瑰粉钻</button>
+        <button class="pill" data-theme="emerald">祖母绿夜</button>
+      </div>
+    </div>
+
+    <div class="dock-section">
+      <div class="dock-label">粒子形态</div>
+      <div class="pill-grid" id="shapeGroup">
+        <button class="pill active" data-shape="tree">星钻圣诞树</button>
+        <button class="pill is-removed" data-shape="ring">璀璨星环</button>
+        <button class="pill is-removed" data-shape="galaxy">银河漩涡</button>
+        <button class="pill is-removed" data-shape="nebula">散落星云</button>
+      </div>
+    </div>
+
+    <div class="dock-section">
+      <div class="dock-label">仪式与彩蛋</div>
+      <div class="action-col">
+        <button class="action-btn is-removed" id="replayDockBtn">↺ 重播星星点亮</button>
+        <button class="action-btn is-removed" id="rainBtn">☄ 钻石银河雨（左滑）</button>
+        <button class="action-btn is-removed" id="santaBtn">🎅 圣诞老人洒礼物</button>
+        <button class="action-btn is-removed" id="wishBtn">★ 放飞许愿星</button>
+        <button class="action-btn" id="fireworkBtn">✺ 盛大五彩烟花（右滑）</button>
+        <button class="action-btn active is-remioved" id="togglePhotosBtn">◈ 记忆星片：开</button>
+        <button class="action-btn is-removed" id="randomPhotoBtn">❖ 抽一张回忆照片</button>
+        <label class="action-btn file-btn is-removed">
+          ＋ 添加回忆照片（可多选）
+          <input type="file" id="photoFileInput" accept="image/*" multiple hidden />
+        </label>
+        <button class="action-btn is-removed" id="clearPhotosBtn" hidden>✕ 清空网页导入照片</button>
+        <button class="action-btn is-removed" id="musicBtn">♪ 八音盒律动：关</button>
+        <button class="action-btn is-removed" id="liveListenBtn">🎙 联动网易云/外放：关</button>
+        <button class="action-btn is-removed" id="tabAudioBtn">🖥 捕获网页音频（耳机）</button>
+        <label class="action-btn file-btn is-removed">
+          ♫ 换本地音乐
+          <input type="file" id="musicFileInput" accept="audio/*" hidden />
+        </label>
+        <button class="action-btn is-removed" id="gestureBtn">✋ 手势控制：关</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 摄像头手势预览窗 -->
+  <div class="cam-box" id="camBox" hidden>
+    <video id="webcam" autoplay playsinline muted></video>
+    <div class="cam-tag" id="gestureTag">手势准备中…</div>
+  </div>
+
+  <!-- 放飞许愿星浮层 -->
+  <div class="modal-mask" id="wishModal" hidden>
+    <div class="wish-card">
+      <h3>写下一颗许愿星</h3>
+      <p class="wish-tip">写完点放飞，它会化成一颗碎钻流星盘旋升上树顶绽放。</p>
+      <textarea id="wishInput" rows="3" maxlength="80" placeholder="写下今晚的小心愿…"></textarea>
+      <div class="wish-actions">
+        <button class="ghost-btn" id="wishCancelBtn">取消</button>
+        <button class="primary-btn" id="wishSendBtn">放飞到树顶 ★</button>
+      </div>
+      <div class="wish-wall" id="wishWall"></div>
+    </div>
+  </div>
+
+  <!-- 高定满钻雪花相框双面浮层（保留节点防止脚本报错） -->
+  <div class="modal-mask photo-mask" id="photoModal" hidden>
+    <div class="polaroid-stage" id="polaroidStage">
+      <div class="polaroid-card" id="polaroidCard">
+        <div class="polaroid-face polaroid-front">
+          <div class="frame-window" id="polaroidWindow">
+            <img class="window-blur-bg" id="polaroidBgImg" alt="" aria-hidden="true" />
+            <img class="window-photo" id="polaroidImg" alt="回忆照片" />
+          </div>
+          <img class="diamond-frame-png" src="./assets/diamond-frame.png" alt="" aria-hidden="true" />
+          <span class="frame-glint g-crown" aria-hidden="true"></span>
+          <span class="frame-glint g-tl" aria-hidden="true"></span>
+          <span class="frame-glint g-r" aria-hidden="true"></span>
+          <span class="frame-glint g-br" aria-hidden="true"></span>
+        </div>
+        <div class="polaroid-face polaroid-back">
+          <div class="frame-window back-paper">
+            <img class="note-paper-bg" src="./assets/note-paper.png" alt="" aria-hidden="true" />
+            <div class="note-content">
+              <div class="back-head">
+                <span id="polaroidBackTitle">✦ 回忆 #1 手记</span>
+                <button class="mini-btn" id="flipBackBtn">翻回照片 ↻</button>
+              </div>
+              <textarea id="photoNoteInput" placeholder="点这里写下这张照片背后的一句悄悄话，写完自动保存…"></textarea>
+              <div class="back-foot">
+                <span id="noteSavedTip">写完自动保存</span>
+              </div>
+            </div>
+          </div>
+          <img class="diamond-frame-png" src="./assets/diamond-frame.png" alt="" aria-hidden="true" />
+        </div>
+      </div>
+
+      <div class="polaroid-meta">
+        <span id="polaroidTitle">✦ 回忆 #1</span>
+        <span class="polaroid-hint">轻点照片翻面写手记</span>
+      </div>
+
+      <div class="polaroid-nav">
+        <button class="nav-btn" id="prevPhotoBtn">← 上一张</button>
+        <button class="nav-btn" id="flipPhotoBtn">↻ 翻面写手记</button>
+        <button class="nav-btn" id="fitPhotoBtn" title="切换满框铺满或完整原图">⤢ 完整图</button>
+        <button class="nav-btn" id="nextPhotoBtn">下一张 →</button>
+        <button class="nav-btn close-btn" id="closePhotoBtn">✕ 挂回树梢</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="./js/interact.js"></script>
+<!-- 输入姓名解锁圣诞树 -->
+  <div class="name-gate" id="nameGate">
+    <div class="gate-card">
+      <div class="gate-title">❄ Merry Christmas</div>
+      <div class="gate-sub">输入你的名字，开启专属圣诞礼物</div>
+      <input class="gate-input" id="gateNameInput" type="text" maxlength="20" placeholder="请输入你的姓名" autocomplete="off" />
+      <div class="gate-error" id="gateError"></div>
+      <button class="gate-btn" id="gateOpenBtn">开启圣诞树 ✨</button>
+    </div>
+  </div>
+
+  <!-- 右侧祝福语显示区 -->
+  <div class="side-wish" id="sideWish"></div>
+
+  <script>
+    (function () {
+      // 【特定同事专属祝福】（用 \n 可以换行）
+      const SPECIAL_WISHES = {
+        '熊思颖': 'FOR\n熊思颖\n圣诞老人您好\n这是我替小熊思颖许的圣诞愿望🎄\n奥迪Rs7一辆，劳斯莱斯幻影一辆，宝马M4一辆，迈巴赫一辆，路虎揽胜一辆\n深圳湾壹号一套北京壹号院一套\n爱马仕各种鳄鱼皮都来一只\n黄金一百斤十亿美金\n各大银行无限刷黑卡各来一张',
+         '龙颖': 'FOR\n龙颖\n微微一圣很诞诞\n不要相信圣诞童话˗ˋˏ 🎄 ˎˊ˗ \n意识到每个冬天都如此漫长\n我许愿你有一条很长很长的围巾\n最好是LV超大logo带发票\n方便你以后出二手🎁\n还有我这条免费废话祝福᧔o᧓\n🤍｜圣诞快樂',
+        '岑翠琳': 'FOR\n岑翠琳\n 𝑫𝒆𝒄.²⁵ 🍒˚₊·ྀིྀི\n圣诞老人🎅🏻\n麻烦金山银山塞琳琳子的袜子\n臭袜子脏东西塞她老板嘴里\n谢谢\n⁎˚圣诞快樂𖢔⁺⁎\n˚⛄️⁺₊❅⋆₊⁺🎄',
+        '卢吴悠': 'FOR\n卢吴悠 \n希望圣诞老人可以把我的脂肪偷走\n送给亲爱的you\n⊹꙳❅･ﾟ¹²🎄₂₅⁺',
+        '黄悦': 'FOR\n黄悦 \n🍎≽^•༚• ྀི≼🎄\n平安夜的晚上\n我煮了两个鸡蛋\n我吃了一个\n还有一个“圣诞”送给你\n❆𝑀𝓮𝓇𝓇𝓎 𝒞𝒽𝓇𝒾𝓈𝓉𝓂𝒶𝓈.⊹꙳❅･ﾟ¹²🎄₂₅',
+        '陈晓淋': 'FOR\n陈晓淋 \n🍎≽^•༚• ྀི≼🎄\n如果你被装进了麻袋里\n请不要害怕\n因为我要的圣诞礼物就是你！！\n等圣诞，等和你的再见~\n˚. ˖ 𝑀𝓮𝓇𝓇𝓎 𝒞𝒽𝓇𝒾𝓈𝓉𝓂𝒶𝓈･🪄❆',
+        '陳浩楠': 'FOR\n陈浩楠 \n大家一直喜欢将一句话用作初次见面时的问候\n但我觉得\n这句话应该用在结尾\n是的，很高兴认识你\n¹²🌲₂₅｜◡̈ 𝕄𝕖𝕣𝕣𝕪 ℂ𝕙𝕣𝕚𝕤𝕥𝕞𝕒𝕤',
+        '刘思源': 'FOR\n刘思源 \n🎄如果圣诞节你没来敲我的门🚪\n那我自己敲\n这样你会变得很漂亮\n因为你敲好看₂₅⁺\n🍾 ²⁰²⁶/₁₂.₂₅ 𝑴𝒆�𝒓𝒚 𝑪𝒉𝒓𝒊𝒔𝒕𝒎𝒂s🧣⋆·˚ ༘ ⭐',
+        '张慧琳': 'FOR\n张慧琳\n别的朋友有礼物\n你比较特殊\n收获一份我专属的嘴硬关爱\n无价（等于没礼物）\n★₊⁺๑!♪圣诞快樂',
+        '黄辉': 'FOR\n黄辉\nꉂ 🎅🏻ʜᴏʜᴏʜᴏ~🎁 ✦༉⋆₊\n圣诞万事顺心\n顺心是别人\n你凑个热闹\n找我领杯奶茶参与下我的圣诞得了\n¹²🌲₂₅｜𝕄𝕖𝕣𝕣𝕪 ℂ𝕙𝕣𝕚𝕤𝕥𝕞𝕒𝕤 ⛄',
+        'alex': 'FOR\nalex\n沒有我的夜還會偷偷掉小珍珠麽\n行錯路，做錯事，睇錯人都唔緊要\n呢啲都唔值得責備曾經真心嘅自己\n人生係一萬次春和景明\n◡̈ 𝕄𝕖𝕣𝕣𝕪 ℂ𝕙𝕣𝕚𝕤𝕥𝕞𝕒𝕤 ꒰ ï ꒱',
+        '吴凡': 'FOR\n 吴凡\nMerry tmas\n没有Chris 因为进监狱了 ❄',
+      };
+
+      const gate = document.getElementById('nameGate');
+      const input = document.getElementById('gateNameInput');
+      const btn = document.getElementById('gateOpenBtn');
+      const err = document.getElementById('gateError');
+      const statusHint = document.getElementById('statusHint');
+      const sideWish = document.getElementById('sideWish');
+
+      function unlock() {
+        const name = input.value.trim();
+        if (!name) {
+          err.textContent = '请先输入你的名字哦 ~';
+          return;
+        }
+        err.textContent = '';
+
+        // 顶部副标题留空或保持简洁
+        if (statusHint) statusHint.textContent = '';
+
+        // 祝福语显示在圣诞树右边
+        if (SPECIAL_WISHES[name]) {
+          sideWish.textContent = SPECIAL_WISHES[name];
+        } else {
+          sideWish.textContent = `FOR\nDear\n${name}\n✨\n我司雇我在
+不分阶级，不分性别，不分时间不分远近亲疏，不分大事小事不论我健康还是疾病\n不论公司贫穷还是富贵
+我都平等地憎恨着每一个人事物
+干一行恨一行是基本素养
+恨得够精准才能活到退休\n🎄.*♡𝑀𝓮𝓇𝓇𝓎 𝒞𝒽𝓇𝒾𝓈𝓉𝓂𝒶𝓈₊*◞\n圣诞快乐 ✨`;
+        }
+        sideWish.classList.add('show');
+        gate.classList.add('opened');
+        // 解锁圣诞树的同时自动绽放烟花
+        const fwBtn = document.getElementById('fireworkBtn');
+        if (fwBtn) {
+          setTimeout(() => fwBtn.click(), 350);
+          setTimeout(() => fwBtn.click(), 4000);
+        }
+      }
+
+      btn.addEventListener('click', unlock);
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') unlock();
+      });
+    })();
+  </script>
+</body>
+</html>
