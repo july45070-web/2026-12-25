@@ -388,17 +388,18 @@
     (function () {
       // 【特定同事专属祝福】（用 \n 可以换行）
       const SPECIAL_WISHES = {
-        '熊思颖': 'FOR\n熊思颖\n圣诞老人您好\n这是我替小熊思颖许的圣诞愿望🎄\n奥迪Rs7一辆，劳斯莱斯幻影一辆，宝马M4一辆，迈巴赫一辆，路虎揽胜一辆\n深圳湾壹号一套北京壹号院一套\n爱马仕各种鳄鱼皮都来一只\n黄金一百斤十亿美金\n各大银行无限刷黑卡各来一张',
+        '熊思颖': 'FOR\n熊思颖\n圣诞老人您好\n这是我替小熊思颖许的圣诞愿望🎄\n劳斯莱斯幻影迈巴赫路虎各一辆\n深圳湾壹号一套北京壹号院一套\n爱马仕各种鳄鱼皮都来一只\n黄金一百斤十亿美金\n各大银行无限刷黑卡各来一张\n以上服从调剂',
          '龙颖': 'FOR\n龙颖\n微微一圣很诞诞\n不要相信圣诞童话˗ˋˏ 🎄 ˎˊ˗ \n意识到每个冬天都如此漫长\n我许愿你有一条很长很长的围巾\n最好是LV超大logo带发票\n方便你以后出二手🎁\n还有我这条免费废话祝福᧔o᧓\n🤍｜圣诞快樂',
         '岑翠琳': 'FOR\n岑翠琳\n 𝑫𝒆𝒄.²⁵ 🍒˚₊·ྀིྀི\n圣诞老人🎅🏻\n麻烦金山银山塞琳琳子的袜子\n臭袜子脏东西塞她老板嘴里\n谢谢\n⁎˚圣诞快樂𖢔⁺⁎\n˚⛄️⁺₊❅⋆₊⁺🎄',
         '卢吴悠': 'FOR\n卢吴悠 \n希望圣诞老人可以把我的脂肪偷走\n送给亲爱的you\n⊹꙳❅･ﾟ¹²🎄₂₅⁺',
         '黄悦': 'FOR\n黄悦 \n🍎≽^•༚• ྀི≼🎄\n平安夜的晚上\n我煮了两个鸡蛋\n我吃了一个\n还有一个“圣诞”送给你\n❆𝑀𝓮𝓇𝓇𝓎 𝒞𝒽𝓇𝒾𝓈𝓉𝓂𝒶𝓈.⊹꙳❅･ﾟ¹²🎄₂₅',
         '陈晓淋': 'FOR\n陈晓淋 \n🍎≽^•༚• ྀི≼🎄\n如果你被装进了麻袋里\n请不要害怕\n因为我要的圣诞礼物就是你！！\n等圣诞，等和你的再见~\n˚. ˖ 𝑀𝓮𝓇𝓇𝓎 𝒞𝒽𝓇𝒾𝓈𝓉𝓂𝒶𝓈･🪄❆',
-        '陳浩楠': 'FOR\n陈浩楠 \n大家一直喜欢将一句话用作初次见面时的问候\n但我觉得\n这句话应该用在结尾\n是的，很高兴认识你\n¹²🌲₂₅｜◡̈ 𝕄𝕖𝕣𝕣𝕪 ℂ𝕙𝕣𝕚𝕤𝕥𝕞𝕒𝕤',
+        '陳浩楠': 'FOR\n陳浩楠 \n大家成日钟意将一句说话当初次见面嘅问候\n但我觉得\n呢句说话应该放喺结尾\n系嘅，好高兴认识你\n¹²🌲₂₅｜◡̈ 𝕄𝕖𝕣𝕣𝕪 ℂ𝕙𝕣𝕚𝕤𝕥𝕞𝕒𝕤',
         '刘思源': 'FOR\n刘思源 \n🎄如果圣诞节你没来敲我的门🚪\n那我自己敲\n这样你会变得很漂亮\n因为你敲好看₂₅⁺\n🍾 ²⁰²⁶/₁₂.₂₅ 𝑴𝒆�𝒓𝒚 𝑪𝒉𝒓𝒊𝒔𝒕𝒎𝒂s🧣⋆·˚ ༘ ⭐',
         '张慧琳': 'FOR\n张慧琳\n别的朋友有礼物\n你比较特殊\n收获一份我专属的嘴硬关爱\n无价（等于没礼物）\n★₊⁺๑!♪圣诞快樂',
         '黄辉': 'FOR\n黄辉\nꉂ 🎅🏻ʜᴏʜᴏʜᴏ~🎁 ✦༉⋆₊\n圣诞万事顺心\n顺心是别人\n你凑个热闹\n找我领杯奶茶参与下我的圣诞得了\n¹²🌲₂₅｜𝕄𝕖𝕣𝕣𝕪 ℂ𝕙𝕣𝕚𝕤𝕥𝕞𝕒𝕤 ⛄',
         'alex': 'FOR\nalex\n沒有我的夜還會偷偷掉小珍珠麽\n行錯路，做錯事，睇錯人都唔緊要\n呢啲都唔值得責備曾經真心嘅自己\n人生係一萬次春和景明\n◡̈ 𝕄𝕖𝕣𝕣𝕪 ℂ𝕙𝕣𝕚𝕤𝕥𝕞𝕒𝕤 ꒰ ï ꒱',
+        'Alex': 'FOR\nAlex\n沒有我的夜還會偷偷掉小珍珠麽\n行錯路，做錯事，睇錯人都唔緊要\n呢啲都唔值得責備曾經真心嘅自己\n人生係一萬次春和景明\n◡̈ 𝕄𝕖𝕣𝕣𝕪 ℂ𝕙𝕣𝕚𝕤𝕥𝕞𝕒𝕤 ꒰ ï ꒱',
         '吴凡': 'FOR\n 吴凡\nMerry tmas\n没有Chris 因为进监狱了 ❄',
       };
 
@@ -424,14 +425,23 @@
         if (SPECIAL_WISHES[name]) {
           sideWish.textContent = SPECIAL_WISHES[name];
         } else {
-          sideWish.textContent = `FOR\nDear\n${name}\n✨\n我司雇我在
+          sideWish.textContent = `FOR\n${name}\n✨\n我司雇我在
 不分阶级，不分性别，不分时间不分远近亲疏，不分大事小事不论我健康还是疾病\n不论公司贫穷还是富贵
-我都平等地憎恨着每一个人事物
+都平等地憎恨着每一个人事物
 干一行恨一行是基本素养
 恨得够精准才能活到退休\n🎄.*♡𝑀𝓮𝓇𝓇𝓎 𝒞𝒽𝓇𝒾𝓈𝓉𝓂𝒶𝓈₊*◞\n圣诞快乐 ✨`;
         }
         sideWish.classList.add('show');
         gate.classList.add('opened');
+      
+        // 先播放 4 秒雪花星跳跃 + 螺旋升空，结束瞬间绽放烟花并显示圣诞树
+        window.playStarJumpIntro(() => {
+          const fwBtn = document.getElementById('fireworkBtn');
+          if (fwBtn) {
+            fwBtn.click();
+            setTimeout(() => fwBtn.click(), 3800);
+          }
+        });
         // 解锁圣诞树的同时自动绽放烟花
         const fwBtn = document.getElementById('fireworkBtn');
         if (fwBtn) {
@@ -444,6 +454,432 @@
       input.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') unlock();
       });
+    })();
+  </script>
+  <!-- 开场雪花星跳跃 + 涟漪 + 螺旋升空动画层 -->
+  <canvas id="starIntroCanvas" style="position:fixed;inset:0;width:100%;height:100%;z-index:9990;pointer-events:none;opacity:0;transition:opacity 0.65s ease;"></canvas>
+
+  <script>
+    window.playStarJumpIntro = function (onFinish) {
+      const c = document.getElementById('starIntroCanvas');
+      if (!c) { if (onFinish) onFinish(); return; }
+      const ctx = c.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = window.innerWidth;
+      const H = window.innerHeight;
+      c.width = Math.floor(W * dpr);
+      c.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.style.opacity = '1';
+
+      const trail = [];
+      const ripples = [];
+      const startTs = performance.now();
+      const DURATION = 4.35; // 总时长（秒）
+
+      // 关键落点坐标（左 -> 右 -> 中）
+      const p0 = { x: W * 0.14, y: H * 0.42 };
+      const p1 = { x: W * 0.60, y: H * 0.60 };
+      const p2 = { x: W * 0.25, y: H * 0.66 };
+      const p3 = { x: W * 0.50, y: H * 0.71 };
+      let hit1 = false, hit2 = false, hit3 = false, finished = false;
+
+      function arcPos(a, b, peakH, t) {
+        return {
+          x: a.x + (b.x - a.x) * t,
+          y: a.y + (b.y - a.y) * t - Math.sin(t * Math.PI) * peakH
+        };
+      }
+
+      function addRipple(x, y, maxR) {
+        ripples.push({ x, y, r: 6, maxR, alpha: 0.95 });
+      }
+
+      function drawSnowStar(x, y, s, rot, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalCompositeOperation = 'lighter';
+
+        const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, s * 2.5);
+        halo.addColorStop(0, `rgba(255,255,255,${alpha})`);
+        halo.addColorStop(0.28, `rgba(170,228,255,${alpha * 0.65})`);
+        halo.addColorStop(1, 'rgba(60,150,255,0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(0, 0, s * 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = `rgba(248,253,255,${alpha})`;
+        ctx.lineWidth = 2;
+        for (let i = 0; i < 6; i++) {
+          ctx.save();
+          ctx.rotate((Math.PI / 3) * i);
+          ctx.beginPath();
+          ctx.moveTo(0, 0); ctx.lineTo(0, -s);
+          ctx.moveTo(0, -s * 0.52); ctx.lineTo(-s * 0.22, -s * 0.72);
+          ctx.moveTo(0, -s * 0.52); ctx.lineTo(s * 0.22, -s * 0.72);
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      function tick(ts) {
+        const t = (ts - startTs) / 1000;
+        ctx.fillStyle = 'rgba(2, 6, 16, 0.92)';
+        ctx.fillRect(0, 0, W, H);
+
+        let cur = null;
+        if (t < 0.95) {
+          cur = arcPos(p0, p1, H * 0.22, t / 0.95);
+        } else if (t < 1.85) {
+          if (!hit1) { hit1 = true; addRipple(p1.x, p1.y, Math.min(130, W * 0.24)); }
+          cur = arcPos(p1, p2, H * 0.20, (t - 0.95) / 0.90);
+        } else if (t < 2.48) {
+          if (!hit2) { hit2 = true; addRipple(p2.x, p2.y, Math.min(115, W * 0.22)); }
+          cur = arcPos(p2, p3, H * 0.14, (t - 1.85) / 0.63);
+        } else if (t < 3.95) {
+          if (!hit3) { hit3 = true; addRipple(p3.x, p3.y, Math.min(95, W * 0.18)); }
+          const u = (t - 2.48) / 1.47; // 0 -> 1 螺旋上升到树顶
+          const treeH = H * 0.50;
+          const baseR = Math.min(W * 0.19, 175);
+          const ang = u * Math.PI * 2 * 4.5;
+          const r = (1 - u) * baseR;
+          cur = {
+            x: W * 0.5 + Math.cos(ang) * r,
+            y: p3.y - u * treeH + Math.sin(ang) * r * 0.12
+          };
+        } else {
+          cur = { x: W * 0.5, y: p3.y - H * 0.50 };
+        }
+
+        // 记录流星拖尾碎钻
+        if (t < 3.95 && cur) {
+          trail.push({ x: cur.x, y: cur.y, life: 1, s: 1.5 + Math.random() * 2 });
+          for (let i = 0; i < 3; i++) {
+            trail.push({
+              x: cur.x + (Math.random() - 0.5) * 14,
+              y: cur.y + (Math.random() - 0.5) * 14,
+              vx: (Math.random() - 0.5) * 28,
+              vy: (Math.random() - 0.5) * 24 - 10,
+              life: 0.9,
+              s: 1 + Math.random() * 1.8
+            });
+          }
+        }
+
+        // 绘制地面同心涟漪
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.r += 2.2;
+          rp.alpha -= 0.018;
+          if (rp.alpha <= 0) { ripples.splice(i, 1); continue; }
+          ctx.strokeStyle = `rgba(185,235,255,${rp.alpha})`;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.28, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.strokeStyle = `rgba(255,255,255,${rp.alpha * 0.55})`;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.ellipse(rp.x, rp.y, rp.r * 0.62, rp.r * 0.17, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // 绘制拖尾光点
+        for (let i = trail.length - 1; i >= 0; i--) {
+          const pt = trail[i];
+          pt.life -= 0.022;
+          if (pt.life <= 0) { trail.splice(i, 1); continue; }
+          if (pt.vx) { pt.x += pt.vx * 0.016; pt.y += pt.vy * 0.016; }
+          ctx.fillStyle = `rgba(220,245,255,${pt.life * 0.9})`;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.s * pt.life, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // 绘制跳跃的雪花星本体
+        const starAlpha = t < 3.95 ? 1 : Math.max(0, 1 - (t - 3.95) / 0.45);
+        const starSize = t < 3.95 ? 20 : 20 + (t - 3.95) * 42;
+        if (cur && starAlpha > 0) {
+          drawSnowStar(cur.x, cur.y, starSize, t * 2.1, starAlpha);
+        }
+
+        if (t < DURATION) {
+          requestAnimationFrame(tick);
+        } else if (!finished) {
+          finished = true;
+          c.style.opacity = '0';
+          if (onFinish) onFinish();
+        }
+      }
+      requestAnimationFrame(tick);
+    };
+  </script>
+  <!-- 开场雪花星跳跃 + 涟漪 + 螺旋升空动画层 -->
+  <canvas id="starIntroCanvas" style="position:fixed;inset:0;width:100%;height:100%;z-index:9990;pointer-events:none;opacity:0;transition:opacity 0.65s ease;"></canvas>
+
+  <script>
+    window.playStarJumpIntro = function (onFinish) {
+      const c = document.getElementById('starIntroCanvas');
+      if (!c) { if (onFinish) onFinish(); return; }
+      const ctx = c.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = window.innerWidth;
+      const H = window.innerHeight;
+      c.width = Math.floor(W * dpr);
+      c.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.style.opacity = '1';
+
+      const trail = [];
+      const ripples = [];
+      const startTs = performance.now();
+      const DURATION = 4.35; // 总时长（秒）
+
+      // 关键落点坐标（左 -> 右 -> 中）
+      const p0 = { x: W * 0.14, y: H * 0.42 };
+      const p1 = { x: W * 0.60, y: H * 0.60 };
+      const p2 = { x: W * 0.25, y: H * 0.66 };
+      const p3 = { x: W * 0.50, y: H * 0.71 };
+      let hit1 = false, hit2 = false, hit3 = false, finished = false;
+
+      function arcPos(a, b, peakH, t) {
+        return {
+          x: a.x + (b.x - a.x) * t,
+          y: a.y + (b.y - a.y) * t - Math.sin(t * Math.PI) * peakH
+        };
+      }
+
+      function addRipple(x, y, maxR) {
+        ripples.push({ x, y, r: 6, maxR, alpha: 0.95 });
+      }
+
+      function drawSnowStar(x, y, s, rot, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalCompositeOperation = 'lighter';
+
+        const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, s * 2.5);
+        halo.addColorStop(0, `rgba(255,255,255,${alpha})`);
+        halo.addColorStop(0.28, `rgba(170,228,255,${alpha * 0.65})`);
+        halo.addColorStop(1, 'rgba(60,150,255,0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(0, 0, s * 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = `rgba(248,253,255,${alpha})`;
+        ctx.lineWidth = 2;
+        for (let i = 0; i < 6; i++) {
+          ctx.save();
+          ctx.rotate((Math.PI / 3) * i);
+          ctx.beginPath();
+          ctx.moveTo(0, 0); ctx.lineTo(0, -s);
+          ctx.moveTo(0, -s * 0.52); ctx.lineTo(-s * 0.22, -s * 0.72);
+          ctx.moveTo(0, -s * 0.52); ctx.lineTo(s * 0.22, -s * 0.72);
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      function tick(ts) {
+        const t = (ts - startTs) / 1000;
+        ctx.fillStyle = 'rgba(2, 6, 16, 0.92)';
+        ctx.fillRect(0, 0, W, H);
+
+        let cur = null;
+        if (t < 0.95) {
+          cur = arcPos(p0, p1, H * 0.22, t / 0.95);
+        } else if (t < 1.85) {
+          if (!hit1) { hit1 = true; addRipple(p1.x, p1.y, Math.min(130, W * 0.24)); }
+          cur = arcPos(p1, p2, H * 0.20, (t - 0.95) / 0.90);
+        } else if (t < 2.48) {
+          if (!hit2) { hit2 = true; addRipple(p2.x, p2.y, Math.min(115, W * 0.22)); }
+          cur = arcPos(p2, p3, H * 0.14, (t - 1.85) / 0.63);
+        } else if (t < 3.95) {
+          if (!hit3) { hit3 = true; addRipple(p3.x, p3.y, Math.min(95, W * 0.18)); }
+          const u = (t - 2.48) / 1.47; // 0 -> 1 螺旋上升到树顶
+          const treeH = H * 0.50;
+          const baseR = Math.min(W * 0.19, 175);
+          const ang = u * Math.PI * 2 * 4.5;
+          const r = (1 - u) * baseR;
+          cur = {
+            x: W * 0.5 + Math.cos(ang) * r,
+            y: p3.y - u * treeH + Math.sin(ang) * r * 0.12
+          };
+        } else {
+          cur = { x: W * 0.5, y: p3.y - H * 0.50 };
+        }
+
+        // 记录流星拖尾碎钻
+        if (t < 3.95 && cur) {
+          trail.push({ x: cur.x, y: cur.y, life: 1, s: 1.5 + Math.random() * 2 });
+          for (let i = 0; i < 3; i++) {
+            trail.push({
+              x: cur.x + (Math.random() - 0.5) * 14,
+              y: cur.y + (Math.random() - 0.5) * 14,
+              vx: (Math.random() - 0.5) * 28,
+              vy: (Math.random() - 0.5) * 24 - 10,
+              life: 0.9,
+              s: 1 + Math.random() * 1.8
+            });
+          }
+        }
+
+        // 绘制地面同心涟漪
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.r += 2.2;
+          rp.alpha -= 0.018;
+          if (rp.alpha <= 0) { ripples.splice(i, 1); continue; }
+          ctx.strokeStyle = `rgba(185,235,255,${rp.alpha})`;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.28, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.strokeStyle = `rgba(255,255,255,${rp.alpha * 0.55})`;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.ellipse(rp.x, rp.y, rp.r * 0.62, rp.r * 0.17, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // 绘制拖尾光点
+        for (let i = trail.length - 1; i >= 0; i--) {
+          const pt = trail[i];
+          pt.life -= 0.022;
+          if (pt.life <= 0) { trail.splice(i, 1); continue; }
+          if (pt.vx) { pt.x += pt.vx * 0.016; pt.y += pt.vy * 0.016; }
+          ctx.fillStyle = `rgba(220,245,255,${pt.life * 0.9})`;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.s * pt.life, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // 绘制跳跃的雪花星本体
+        const starAlpha = t < 3.95 ? 1 : Math.max(0, 1 - (t - 3.95) / 0.45);
+        const starSize = t < 3.95 ? 20 : 20 + (t - 3.95) * 42;
+        if (cur && starAlpha > 0) {
+          drawSnowStar(cur.x, cur.y, starSize, t * 2.1, starAlpha);
+        }
+
+        if (t < DURATION) {
+          requestAnimationFrame(tick);
+        } else if (!finished) {
+          finished = true;
+          c.style.opacity = '0';
+          if (onFinish) onFinish();
+        }
+      }
+      requestAnimationFrame(tick);
+    };
+  </script>
+  <!-- 真实六角雪花飘落特效 -->
+  <canvas id="snowOverlay" style="position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;"></canvas>
+  <script>
+    (function () {
+      const c = document.getElementById('snowOverlay');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      let W = 0, H = 0, dpr = 1;
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        c.width = Math.floor(W * dpr);
+        c.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      // 预渲染两款柔和雪花贴图（清晰远景 + 大片柔和近景），性能更稳
+      function createFlakeSprite(size) {
+        const s = document.createElement('canvas');
+        s.width = size;
+        s.height = size;
+        const g = s.getContext('2d');
+        const cx = size / 2;
+        const arm = size * 0.4;
+        g.translate(cx, cx);
+        g.strokeStyle = 'rgba(240, 250, 255, 0.95)';
+        g.lineCap = 'round';
+        g.shadowColor = 'rgba(180, 230, 255, 0.85)';
+        g.shadowBlur = size * 0.14;
+
+        for (let i = 0; i < 6; i++) {
+          g.save();
+          g.rotate((Math.PI / 3) * i);
+          g.lineWidth = Math.max(1.2, size * 0.045);
+          g.beginPath();
+          g.moveTo(0, 0);
+          g.lineTo(0, -arm);
+          g.stroke();
+
+          g.lineWidth = Math.max(0.8, size * 0.032);
+          g.beginPath();
+          g.moveTo(0, -arm * 0.48); g.lineTo(-arm * 0.24, -arm * 0.68);
+          g.moveTo(0, -arm * 0.48); g.lineTo(arm * 0.24, -arm * 0.68);
+          g.moveTo(0, -arm * 0.76); g.lineTo(-arm * 0.15, -arm * 0.9);
+          g.moveTo(0, -arm * 0.76); g.lineTo(arm * 0.15, -arm * 0.9);
+          g.stroke();
+          g.restore();
+        }
+        return s;
+      }
+
+      const flakeSprite = createFlakeSprite(48);
+
+      const COUNT = 85; // 雪花数量：想下更大就把 85 改成 130
+      const flakes = Array.from({ length: COUNT }, () => {
+        const near = Math.random() < 0.25;
+        return {
+          x: Math.random() * W,
+          y: Math.random() * H,
+          size: near ? (14 + Math.random() * 12) : (6 + Math.random() * 8),
+          vy: near ? (1.0 + Math.random() * 0.9) : (0.35 + Math.random() * 0.65),
+          vx: (Math.random() - 0.5) * 0.35,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.018,
+          a: near ? (0.65 + Math.random() * 0.3) : (0.32 + Math.random() * 0.38),
+          phase: Math.random() * Math.PI * 2
+        };
+      });
+
+      let t = 0;
+      function draw() {
+        t += 0.016;
+        ctx.clearRect(0, 0, W, H);
+        for (const f of flakes) {
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(t * 0.9 + f.phase) * 0.35;
+          f.rot += f.vrot;
+          if (f.y > H + f.size) { f.y = -f.size; f.x = Math.random() * W; }
+          if (f.x > W + f.size) f.x = -f.size;
+          if (f.x < -f.size) f.x = W + f.size;
+
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          ctx.rotate(f.rot);
+          ctx.globalAlpha = f.a;
+          ctx.drawImage(flakeSprite, -f.size / 2, -f.size / 2, f.size, f.size);
+          ctx.restore();
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
     })();
   </script>
 </body>
